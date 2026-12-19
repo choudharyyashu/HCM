@@ -14,6 +14,7 @@ import { useScope } from '../../../context/ScopeContext';
 import { sidebarConfig } from '../../../data/sidebarConfig';
 import { cn } from '../../../utils/cn';
 import { adminAPI } from '../../../utils/apiService';
+import kiaanLogo from '../../../assets/kiaan-logo.jpg';
 
 const GroupTitle = ({ title, isExpanded }) => {
   if (!isExpanded) return <div className="h-px bg-slate-200 dark:bg-slate-800 my-4 mx-2" />;
@@ -406,9 +407,7 @@ const Sidebar = ({ collapsed, setCollapsed, allRoles, onItemClick, isMobile = fa
       {/* Logo Section */}
       <div className={cn("px-5 py-4 flex items-center gap-3 shrink-0 border-b border-slate-100 dark:border-slate-800/60", !isExpanded ? "justify-center" : "justify-start")}>
         {isSuperAdminScope ? (
-          <div className="w-9 h-9 rounded-xl bg-linear-to-tr from-primary-700 to-primary-500 flex items-center justify-center shrink-0 shadow-sm text-white font-black text-sm tracking-wider">
-            HCM
-          </div>
+          <img src={kiaanLogo} alt="Kiaan Technology" className="w-9 h-9 rounded-full object-cover bg-black shrink-0 shadow-md ring-1 ring-amber-400/50" />
         ) : orgBrand.logo ? (
           <div className="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 shadow-sm p-1 overflow-hidden">
             <img 
@@ -417,9 +416,7 @@ const Sidebar = ({ collapsed, setCollapsed, allRoles, onItemClick, isMobile = fa
             />
           </div>
         ) : (
-          <div className="w-9 h-9 rounded-xl bg-primary-600 flex items-center justify-center shrink-0 shadow-md shadow-primary-500/20 text-white">
-            <Building2 size={20} />
-          </div>
+          <img src={kiaanLogo} alt="Kiaan Technology" className="w-9 h-9 rounded-full object-cover bg-black shrink-0 shadow-md ring-1 ring-amber-400/50" />
         )}
         {isExpanded && (
           <motion.span

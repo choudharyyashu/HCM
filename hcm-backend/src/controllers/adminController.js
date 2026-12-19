@@ -134,16 +134,14 @@ const getDashboardStats = async (req, res, next) => {
       prisma.user.count({
         where: {
           organizationId,
-          role: { notIn: ['SUPERADMIN', 'CANDIDATE'] },
-          employeeProfile: { isNot: null }
+          role: { notIn: ['SUPERADMIN', 'CANDIDATE'] }
         }
       }),
       prisma.user.count({
         where: {
           organizationId,
           status: 'Active',
-          role: { notIn: ['SUPERADMIN', 'CANDIDATE'] },
-          employeeProfile: { isNot: null }
+          role: { notIn: ['SUPERADMIN', 'CANDIDATE'] }
         }
       }),
       prisma.department.count({
@@ -196,8 +194,7 @@ const getDashboardStats = async (req, res, next) => {
       prisma.user.findMany({
         where: {
           organizationId,
-          role: { notIn: ['SUPERADMIN', 'CANDIDATE'] },
-          employeeProfile: { isNot: null }
+          role: { notIn: ['SUPERADMIN', 'CANDIDATE'] }
         },
         select: {
           id: true,

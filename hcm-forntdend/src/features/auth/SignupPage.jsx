@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import kiaanLogo from '../../assets/kiaan-logo.jpg';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
@@ -124,9 +125,7 @@ const SignupPage = () => {
 
         <div className="z-10">
           <Link to="/" className="flex items-center gap-3 mb-12 group cursor-pointer w-fit">
-            <div className="w-12 h-12 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/20 shadow-xl group-hover:bg-white/20 transition-all">
-              <Cpu className="text-white" size={28} />
-            </div>
+            <img src={kiaanLogo} alt="Kiaan Technology" className="w-12 h-12 rounded-full object-cover bg-black shadow-xl ring-2 ring-amber-400/60 group-hover:scale-105 transition-transform" />
             <span className="text-white text-3xl font-black tracking-tight group-hover:text-primary-200 transition-colors">
               Kiaan HCM
             </span>

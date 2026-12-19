@@ -28,7 +28,7 @@ const calendarRoutes    = require('./src/routes/calendarRoutes');
 const approvalWorkflowRoutes = require('./src/routes/approvalWorkflow.routes');
 const copilotRoutes = require('./src/routes/copilotRoutes');
 const uploadRoutes = require('./src/routes/uploadRoutes');
-const backupRoutes = require('./src/routes/backupRoutes');
+// const backupRoutes = require('./src/routes/backupRoutes');
 
 // ── Middlewares (must be declared before use) ──
 const { protect } = require('./src/middlewares/authMiddleware');
@@ -130,13 +130,13 @@ app.use('/api/pricing',     pricingRoutes);
 app.use('/api/import',      importRoutes);      // Generic Excel Import Engine
 app.use('/api/reimbursements', reimbursementRoutes);
 app.use('/api/admin/calendars', calendarRoutes);
-app.use('/api/admin/backups',   backupRoutes);      // Organization Backup Center & Data Export
+// app.use('/api/admin/backups',   backupRoutes);      // Organization Backup Center & Data Export
 // Dedicated Google Drive routes under /api/admin/google-drive to prevent wildcard collision on /api/admin
-const googleDriveRouter = express.Router();
-googleDriveRouter.get('/status', require('./src/controllers/backupController').getGoogleDriveStatus);
-googleDriveRouter.get('/connect', require('./src/controllers/backupController').getGoogleDriveAuthUrl);
-googleDriveRouter.post('/disconnect', require('./src/controllers/backupController').disconnectGoogleDrive);
-app.use('/api/admin/google-drive', protect, tenantGuard, googleDriveRouter);
+// const googleDriveRouter = express.Router();
+// googleDriveRouter.get('/status', require('./src/controllers/backupController').getGoogleDriveStatus);
+// googleDriveRouter.get('/connect', require('./src/controllers/backupController').getGoogleDriveAuthUrl);
+// googleDriveRouter.post('/disconnect', require('./src/controllers/backupController').disconnectGoogleDrive);
+// app.use('/api/admin/google-drive', protect, tenantGuard, googleDriveRouter);
 app.use('/api/copilot', copilotRoutes);
 app.use('/api/ai', copilotRoutes);
 app.use('/api/upload', uploadRoutes);        // Cloud file uploads (Cloudinary/ImageKit)

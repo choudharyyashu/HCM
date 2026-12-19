@@ -93,10 +93,22 @@ const Billing = () => {
       return isNaN(num) ? 0 : num;
    };
 
+   const formatInvoiceCode = (inv) => {
+      if (inv?.invoiceNumber) return inv.invoiceNumber;
+      const raw = String(inv?.id || '');
+      if (/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(raw)) {
+         const year = inv?.date ? new Date(inv.date).getFullYear() : new Date().getFullYear();
+         return `INV-${isNaN(year) ? 2026 : year}-${raw.slice(0, 6).toUpperCase()}`;
+      }
+      return raw || 'N/A';
+   };
+
    // Filtering invoices
    const filteredInvoices = (invoices || []).filter(inv => {
+      const displayCode = formatInvoiceCode(inv);
       const matchSearch = !searchTerm ||
          (inv.id || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+         displayCode.toLowerCase().includes(searchTerm.toLowerCase()) ||
          (inv.status || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
          (inv.amount || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
          (inv.method || '').toLowerCase().includes(searchTerm.toLowerCase());
@@ -130,7 +142,7 @@ const Billing = () => {
         <!DOCTYPE html>
         <html>
         <head>
-          <title>Tax Invoice ${inv.id}</title>
+          <title>Tax Invoice ${formatInvoiceCode(inv)}</title>
           <style>
             body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 40px; color: #0f172a; line-height: 1.5; }
             .header { display: flex; justify-content: space-between; border-b: 2px solid #e2e8f0; padding-bottom: 24px; margin-bottom: 24px; }
@@ -149,7 +161,7 @@ const Billing = () => {
           <div class="header">
             <div>
               <div class="title">TAX INVOICE</div>
-              <div class="inv-id">Invoice #${inv.id}</div>
+              <div class="inv-id">Invoice #${formatInvoiceCode(inv)}</div>
             </div>
             <div style="text-align: right;">
               <strong>Date:</strong> ${dateStr}<br/>
@@ -167,7 +179,7 @@ const Billing = () => {
             <div style="text-align: right;">
               <strong>Payment Method:</strong><br/>
               ${inv.method || 'Visa •••• 4242'}<br/>
-              Transaction Ref: TXN-${inv.id}
+              Transaction Ref: TXN-${formatInvoiceCode(inv)}
             </div>
           </div>
 
@@ -197,7 +209,7 @@ const Billing = () => {
       printWindow.document.write(content);
       printWindow.document.close();
       printWindow.print();
-      showToast(`Invoice ${inv.id} printable PDF ready`, 'success');
+      showToast(`Invoice ${formatInvoiceCode(inv)} printable PDF ready`, 'success');
    };
 
    return (
@@ -336,10 +348,11 @@ const Billing = () => {
                                                 <FileText size={18} />
                                              </div>
                                              <span
-                                                className="text-xs font-bold text-slate-900 dark:text-white tracking-tight cursor-pointer hover:text-primary-600 transition-colors font-mono truncate max-w-[200px]"
+                                                title={`Ref: ${inv.id}`}
+                                                className="text-xs font-bold text-slate-900 dark:text-white tracking-tight cursor-pointer hover:text-primary-600 transition-colors font-mono whitespace-nowrap"
                                                 onClick={() => setInvoiceToView(inv)}
                                              >
-                                                {inv.id}
+                                                {formatInvoiceCode(inv)}
                                              </span>
                                           </div>
                                        </td>
@@ -383,7 +396,7 @@ const Billing = () => {
                                                    {
                                                       label: 'Resend Email',
                                                       icon: Mail,
-                                                      onClick: () => showToast(`Invoice ${inv.id} sent to billing contact email.`, 'success')
+                                                      onClick: () => showToast(`Invoice ${formatInvoiceCode(inv)} sent to billing contact email.`, 'success')
                                                    },
                                                    ...(isRefunded ? [] : [{
                                                       label: 'Refund Invoice',

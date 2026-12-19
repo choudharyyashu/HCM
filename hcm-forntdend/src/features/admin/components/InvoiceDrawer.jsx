@@ -21,13 +21,27 @@ const InvoiceDrawer = ({ isOpen, onClose, invoice }) => {
           throw new Error('Popup blocked');
         }
         
+        const invoiceCode = (() => {
+          if (invoice?.invoiceNumber) return invoice.invoiceNumber;
+          const raw = String(invoice?.id || '');
+          if (/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(raw)) {
+            const yr = invoice?.date ? new Date(invoice.date).getFullYear() : new Date().getFullYear();
+            return `INV-${isNaN(yr) ? 2026 : yr}-${raw.slice(0, 6).toUpperCase()}`;
+          }
+          return raw || 'N/A';
+        })();
+
         const invoiceHtml = `
           <!DOCTYPE html>
           <html>
           <head>
-            <title>Invoice ${invoice.id}</title>
+            <title>Invoice ${invoiceCode}</title>
             <style>
               @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+              * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+              }
               body {
                 font-family: 'Plus Jakarta Sans', sans-serif;
                 color: #0f172a;
@@ -69,9 +83,7 @@ const InvoiceDrawer = ({ isOpen, onClose, invoice }) => {
                 font-size: 20px;
                 font-weight: 800;
                 letter-spacing: -0.5px;
-                background: linear-gradient(135deg, #1e293b, #0f172a);
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
+                color: #0f172a;
               }
               .invoice-title {
                 font-size: 24px;
@@ -198,12 +210,12 @@ const InvoiceDrawer = ({ isOpen, onClose, invoice }) => {
             <div class="invoice-card">
               <div class="header">
                 <div class="logo-area">
-                  <div class="logo-icon">H</div>
+                  <div class="logo-icon">KT</div>
                   <div class="brand-name">Kiaan HCM</div>
                 </div>
                 <div class="invoice-title">
                   Invoice Details
-                  <div style="font-size: 12px; font-weight: 500; color: #64748b; margin-top: 5px;">${invoice.id}</div>
+                  <div style="font-size: 12px; font-weight: 500; color: #64748b; margin-top: 5px;">${invoiceCode}</div>
                 </div>
               </div>
               
@@ -226,7 +238,7 @@ const InvoiceDrawer = ({ isOpen, onClose, invoice }) => {
                 <div style="text-align: right;">
                   <div class="meta-block" style="margin-bottom: 20px;">
                     <h4>Invoice Date</h4>
-                    <p>${invoice.date}</p>
+                    <p>${invoice.date ? new Date(invoice.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit' }) : 'N/A'}</p>
                   </div>
                   <div class="meta-block">
                     <h4>Payment Method</h4>
@@ -235,36 +247,42 @@ const InvoiceDrawer = ({ isOpen, onClose, invoice }) => {
                 </div>
               </div>
               
-              <div className="hcm-table-container">
-<table class="items-table" className="hcm-table">
-                <thead className="hcm-thead">
-                  <tr  className="hcm-th hcm-tr"> <th className="hcm-th">Description</th> style="text-align: right;" >Amount</th>
+              <table class="items-table">
+                <thead>
+                  <tr>
+                    <th>Description</th>
+                    <th style="text-align: right;">Amount</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr  className="hcm-td hcm-tr"> <td className="hcm-td">Enterprise Plan Subscription</td> class="amount" >{getSymbol()}4,000.00</td>
+                  <tr>
+                    <td>Enterprise Plan Subscription</td>
+                    <td class="amount">${getSymbol()}4,000.00</td>
                   </tr>
-                  <tr  className="hcm-td hcm-tr"> <td className="hcm-td">Extra Add-ons</td> class="amount" >{getSymbol()}280.00</td>
+                  <tr>
+                    <td>Extra Add-ons</td>
+                    <td class="amount">${getSymbol()}280.00</td>
                   </tr>
-                  <tr  className="hcm-td hcm-tr"> <td className="hcm-td">Tax (0% B2B)</td> class="amount" >{getSymbol()}0.00</td>
+                  <tr>
+                    <td>Tax (0% B2B)</td>
+                    <td class="amount">${getSymbol()}0.00</td>
                   </tr>
                 </tbody>
               </table>
-</div>
               
               <div class="total-section">
                 <div class="total-box">
                   <div class="total-row">
                     <span>Subtotal</span>
-                    <span>{getSymbol()}4,280.00</span>
+                    <span>${getSymbol()}4,280.00</span>
                   </div>
                   <div class="total-row">
                     <span>Tax (0%)</span>
-                    <span>{getSymbol()}0.00</span>
+                    <span>${getSymbol()}0.00</span>
                   </div>
                   <div class="total-row grand-total">
                     <span>Total Amount</span>
-                    <span>{getSymbol()}{invoice.amount}</span>
+                    <span>${getSymbol()}${String(invoice.amount || '').replace(/^[^0-9.-]+/, '')}</span>
                   </div>
                 </div>
               </div>

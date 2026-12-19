@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import kiaanLogo from '../../assets/kiaan-logo.jpg';
 import { motion } from 'framer-motion';
 import {
   Eye,
@@ -170,9 +171,7 @@ const LoginPage = () => {
 
         <div className="z-10">
           <Link to="/" className="flex items-center gap-3 mb-12 group cursor-pointer w-fit">
-            <div className="w-12 h-12 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/20 shadow-xl group-hover:bg-white/20 transition-colors">
-              <Cpu className="text-white" size={28} />
-            </div>
+            <img src={kiaanLogo} alt="Kiaan Technology" className="w-12 h-12 rounded-full object-cover bg-black shadow-xl ring-2 ring-amber-400/60 group-hover:scale-105 transition-transform" />
             <span className="text-white text-3xl font-bold tracking-tight group-hover:text-primary-200 transition-colors">Kiaan HCM</span>
           </Link>
 
@@ -221,9 +220,7 @@ const LoginPage = () => {
           className="w-full max-w-md mx-auto py-8"
         >
           <Link to="/" className="mb-8 lg:hidden flex items-center gap-2.5 group cursor-pointer w-fit">
-            <div className="w-10 h-10 bg-primary-600 rounded-xl flex items-center justify-center shadow-lg shadow-primary-500/25 group-hover:rotate-6 transition-transform">
-              <Cpu className="text-white" size={22} />
-            </div>
+            <img src={kiaanLogo} alt="Kiaan Technology" className="w-10 h-10 rounded-full object-cover bg-black shadow-lg ring-1 ring-amber-400/60 group-hover:scale-105 transition-transform" />
             <span className="text-slate-900 dark:text-white text-2xl font-black tracking-tight group-hover:text-primary-600 transition-colors">Kiaan HCM</span>
           </Link>
 

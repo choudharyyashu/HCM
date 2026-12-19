@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import kiaanLogo from '../assets/kiaan-logo.jpg';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -143,9 +144,7 @@ export default function TenantSignup() {
           <div className="relative z-10">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-3 mb-8 sm:mb-10 group cursor-pointer w-fit">
-              <div className="w-11 h-11 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/20 shadow-xl group-hover:bg-white/20 transition-all">
-                <Cpu className="text-white" size={24} />
-              </div>
+              <img src={kiaanLogo} alt="Kiaan Technology" className="w-11 h-11 rounded-full object-cover bg-black shadow-xl ring-1 ring-amber-400/60 group-hover:scale-105 transition-transform" />
               <div>
                 <span className="font-black text-2xl tracking-tight text-white group-hover:text-indigo-300 transition-colors">
                   Kiaan HCM

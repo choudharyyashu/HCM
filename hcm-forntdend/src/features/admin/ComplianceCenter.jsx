@@ -277,7 +277,7 @@ const ComplianceCenter = () => {
                <select
                   value={categoryFilter}
                   onChange={e => setCategoryFilter(e.target.value)}
-                  className="select-field h-10 text-xs px-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"
+                  className="select-field h-10 text-xs px-3 sm:w-48 shrink-0 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl"
                >
                   <option value="All Types">All Types</option>
                   <option value="Internal Policy">Internal Policy</option>
@@ -292,7 +292,7 @@ const ComplianceCenter = () => {
                <select
                   value={statusFilter}
                   onChange={e => setStatusFilter(e.target.value)}
-                  className="select-field h-10 text-xs px-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl"
+                  className="select-field h-10 text-xs px-3 sm:w-44 shrink-0 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl"
                >
                   <option value="All Statuses">All Statuses</option>
                   <option value="Active">Active</option>

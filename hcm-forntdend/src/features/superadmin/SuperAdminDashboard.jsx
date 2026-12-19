@@ -221,7 +221,8 @@ const SuperAdminDashboard = () => {
       color: 'from-violet-500 to-indigo-600',
       bg: 'bg-violet-50 dark:bg-violet-950/20',
       text: 'text-violet-600 dark:text-violet-400',
-      border: 'border-violet-100 dark:border-violet-900/30'
+      border: 'border-violet-100 dark:border-violet-900/30',
+      onClick: () => navigate('/superadmin/organizations')
     },
     {
       label: 'Active Subscriptions',
@@ -231,7 +232,8 @@ const SuperAdminDashboard = () => {
       color: 'from-emerald-500 to-teal-600',
       bg: 'bg-emerald-50 dark:bg-emerald-950/20',
       text: 'text-emerald-600 dark:text-emerald-400',
-      border: 'border-emerald-100 dark:border-emerald-900/30'
+      border: 'border-emerald-100 dark:border-emerald-900/30',
+      onClick: () => navigate('/superadmin/subscriptions')
     },
     {
       label: 'Platform Users',
@@ -241,7 +243,8 @@ const SuperAdminDashboard = () => {
       color: 'from-blue-500 to-cyan-600',
       bg: 'bg-blue-50 dark:bg-blue-950/20',
       text: 'text-blue-600 dark:text-blue-400',
-      border: 'border-blue-100 dark:border-blue-900/30'
+      border: 'border-blue-100 dark:border-blue-900/30',
+      onClick: () => navigate('/superadmin/users')
     },
     {
       label: 'Active Job Posts',
@@ -251,17 +254,8 @@ const SuperAdminDashboard = () => {
       color: 'from-amber-500 to-orange-600',
       bg: 'bg-amber-50 dark:bg-amber-950/20',
       text: 'text-amber-600 dark:text-amber-400',
-      border: 'border-amber-100 dark:border-amber-900/30'
-    },
-    {
-      label: 'System Status',
-      value: '100%',
-      sub: 'All Systems Operational',
-      icon: ShieldCheck,
-      color: 'from-emerald-500 to-teal-600',
-      bg: 'bg-emerald-50 dark:bg-emerald-950/20',
-      text: 'text-emerald-600 dark:text-emerald-400',
-      border: 'border-emerald-100 dark:border-emerald-900/30'
+      border: 'border-amber-100 dark:border-amber-900/30',
+      // onClick: () => navigate('/superadmin/usage')
     }
   ];
 
@@ -314,8 +308,8 @@ const SuperAdminDashboard = () => {
         </div>
       )}
 
-      {/* Top 5 Platform KPI Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      {/* Top 4 Platform KPI Stat Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {topKpiCards.map((stat, idx) => (
           <StatCard
             key={idx}
@@ -324,6 +318,7 @@ const SuperAdminDashboard = () => {
             value={stat.value}
             sub={stat.sub}
             style={stat}
+            onClick={stat.onClick}
             isLoading={isLoading}
           />
         ))}
@@ -358,7 +353,10 @@ const SuperAdminDashboard = () => {
             {/* 4 Metric Cards - Fixed Truncation */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
               {/* Metric 1: Platform Organizations */}
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/30 border border-slate-100 dark:border-slate-800/60 hover:border-indigo-200 dark:hover:border-indigo-800/50 transition-colors">
+              <div
+                onClick={() => navigate('/superadmin/organizations')}
+                className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/30 border border-slate-100 dark:border-slate-800/60 hover:border-primary-300 dark:hover:border-primary-700/60 transition-colors cursor-pointer"
+              >
                 <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 leading-snug">
                   Platform Organizations
                 </p>

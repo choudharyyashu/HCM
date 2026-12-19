@@ -19,7 +19,7 @@ import SuperAdminAuditLogs from './features/superadmin/AuditLogs';
 import OrganizationManagement from './features/superadmin/OrganizationManagement';
 import SubscriptionManagement from './features/superadmin/SubscriptionManagement';
 import FeatureManagement from './features/superadmin/FeatureManagement';
-import UsageAnalytics from './features/superadmin/UsageAnalytics';
+// import UsageAnalytics from './features/superadmin/UsageAnalytics';
 
 
 import { HRProvider } from './context/HRContext';
@@ -114,7 +114,7 @@ import AdminResignations from './features/admin/AdminResignations';
 import AdminReimbursements from './features/admin/AdminReimbursements';
 import AdminReports from './features/admin/AdminReports';
 import Settings from './features/admin/Settings';
-import BackupCenter from './features/admin/BackupCenter';
+// import BackupCenter from './features/admin/BackupCenter';
 import AdminProfile from './features/admin/AdminProfile';
 import OrgChart from './features/admin/OrgChart';
 import ApplicationSettings from './features/admin/ApplicationSettings';
@@ -295,7 +295,7 @@ function App() {
               <Route path="pricing" element={<PricingManagement />} />
               <Route path="pricing-plans" element={<PricingManagement />} />
               <Route path="features" element={<FeatureManagement />} />
-              <Route path="usage" element={<UsageAnalytics />} />
+              {/* <Route path="usage" element={<UsageAnalytics />} /> */}
               <Route path="analytics" element={<GlobalAnalytics />} />
               <Route path="users" element={<UserManagement />} />
               <Route path="audit" element={<SuperAdminAuditLogs />} />
@@ -335,8 +335,8 @@ function App() {
               <Route path="reimbursements" element={<AdminReimbursements />} />
               <Route path="reports" element={<AdminReports />} />
               <Route path="settings" element={<Settings />} />
-              <Route path="settings/backup" element={<BackupCenter />} />
-              <Route path="backup" element={<BackupCenter />} />
+              {/* <Route path="settings/backup" element={<BackupCenter />} /> */}
+              {/* <Route path="backup" element={<BackupCenter />} /> */}
               <Route path="global-settings" element={<ApplicationSettings />} />
               <Route path="profile" element={<AdminProfile />} />
               <Route path="workflows" element={<ApprovalWorkflows />} />

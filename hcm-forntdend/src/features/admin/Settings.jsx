@@ -24,7 +24,7 @@ import { useSettings } from '../../context/SettingsContext';
 import { usePersistedTab } from '../../hooks/usePersistedTab';
 import { adminAPI, authAPI } from '../../utils/apiService';
 import ConfirmDialog from './components/ConfirmDialog';
-import BackupCenter from './BackupCenter';
+// import BackupCenter from './BackupCenter';
 import PageHeader from '../../shared/components/ui/PageHeader';
 
 const COUNTRY_OPTIONS = [
@@ -292,7 +292,7 @@ const Settings = () => {
   const menuItems = [
     { id: 'general', label: 'General', icon: Monitor },
     { id: 'security', label: 'Security', icon: ShieldCheck },
-    { id: 'backup', label: 'Data Backup & Export', icon: Database },
+    // { id: 'backup', label: 'Data Backup & Export', icon: Database },
   ];
 
   return (
@@ -692,8 +692,8 @@ const Settings = () => {
                 </motion.div>
               )}
 
-              {/* Tab 3: Data Backup & Export (Reusing Real Backup Center) */}
-              {activeTab === 'backup' && (
+              {/* Tab 3: Data Backup & Export (Commented out) */}
+              {/* {activeTab === 'backup' && (
                 <motion.div
                   key="backup"
                   initial={{ opacity: 0, y: 8 }}
@@ -703,7 +703,7 @@ const Settings = () => {
                 >
                   <BackupCenter />
                 </motion.div>
-              )}
+              )} */}
             </AnimatePresence>
           )}
         </div>

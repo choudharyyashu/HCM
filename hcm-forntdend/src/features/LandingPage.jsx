@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import kiaanLogo from '../assets/kiaan-logo.jpg';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Zap,
@@ -164,9 +165,7 @@ const [activeRole, setActiveRole] = useState(null);
       )}>
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 bg-primary-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary-200 group-hover:rotate-6 transition-transform">
-              <Zap size={22} fill="currentColor" />
-            </div>
+            <img src={kiaanLogo} alt="Kiaan Technology" className="w-10 h-10 rounded-full object-cover bg-black shadow-md ring-1 ring-amber-400/60 group-hover:scale-105 transition-transform" />
             <span className="text-xl font-black tracking-tighter text-slate-900">Kiaan <span className="text-primary-600">HCM</span></span>
           </Link>
 
@@ -309,9 +308,7 @@ const [activeRole, setActiveRole] = useState(null);
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-16 mb-12">
             <div className="lg:col-span-2 space-y-4">
               <Link to="/" className="flex items-center gap-3 group">
-                <div className="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center text-white shadow-lg transition-transform hover:rotate-6">
-                  <Zap size={20} fill="currentColor" />
-                </div>
+                <img src={kiaanLogo} alt="Kiaan Technology" className="w-10 h-10 rounded-full object-cover bg-black shadow-md ring-1 ring-amber-400/60 group-hover:scale-105 transition-transform" />
                 <span className="text-xl font-bold tracking-tighter text-slate-900">Kiaan <span className="text-primary-600">HCM</span></span>
               </Link>
               <p className="text-xs font-medium text-slate-400 leading-relaxed max-w-sm tracking-tight">
