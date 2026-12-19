@@ -27,6 +27,8 @@ const reimbursementRoutes = require('./src/routes/reimbursementRoutes');
 const calendarRoutes    = require('./src/routes/calendarRoutes');
 const approvalWorkflowRoutes = require('./src/routes/approvalWorkflow.routes');
 const copilotRoutes = require('./src/routes/copilotRoutes');
+const mcpRoutes = require('./src/routes/mcpRoutes');
+const knowledgeRoutes = require('./src/routes/knowledgeRoutes');
 const uploadRoutes = require('./src/routes/uploadRoutes');
 // const backupRoutes = require('./src/routes/backupRoutes');
 
@@ -139,6 +141,8 @@ app.use('/api/admin/calendars', calendarRoutes);
 // app.use('/api/admin/google-drive', protect, tenantGuard, googleDriveRouter);
 app.use('/api/copilot', copilotRoutes);
 app.use('/api/ai', copilotRoutes);
+app.use('/api/mcp', mcpRoutes);
+app.use('/api/mcp/knowledge', knowledgeRoutes);
 app.use('/api/upload', uploadRoutes);        // Cloud file uploads (Cloudinary/ImageKit)
 
 // ── Attendance Quick Endpoints (GET/POST /api/attendance/*) ──

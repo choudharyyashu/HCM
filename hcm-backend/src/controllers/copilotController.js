@@ -2,7 +2,7 @@ const crypto = require('crypto');
 const prisma = require('../config/prisma');
 
 const getAiServerUrl = () => {
-  let url = process.env.AI_SERVER_URL || 'http://localhost:4000';
+  let url = process.env.AI_SERVER_URL || `http://127.0.0.1:${process.env.PORT || 5001}`;
   url = url.trim().replace(/\/+$/, '');
   if (!/^https?:\/\//i.test(url)) {
     url = `http://${url}`;

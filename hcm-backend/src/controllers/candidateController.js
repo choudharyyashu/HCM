@@ -129,7 +129,7 @@ const applyToJob = async (req, res, next) => {
     let calculatedScore = null;
     if (targetJob) {
       try {
-        let rawAiUrl = process.env.AI_SERVER_URL || 'https://hcm-ai-server-backend-production.up.railway.app';
+        let rawAiUrl = process.env.AI_SERVER_URL || `http://127.0.0.1:${process.env.PORT || 5001}`;
         const aiServerUrl = /^https?:\/\//i.test(rawAiUrl.trim()) ? rawAiUrl.trim().replace(/\/+$/, '') : `https://${rawAiUrl.trim().replace(/\/+$/, '')}`;
         
         // Build fallback candidate summary text from profile if no raw base64 text is available
